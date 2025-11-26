@@ -1,0 +1,222 @@
+﻿<Window x:Class="FilmotekaBD.MainAppWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:FilmotekaBD"
+        mc:Ignorable="d"
+        Title="Фильмотека - Главное меню" Height="700" Width="1000"
+        Background="#000000" WindowStartupLocation="CenterScreen" >
+    <Grid>
+
+        <!-- Заголовок -->
+        <Border Background="#C0301E" CornerRadius="10" Margin="20,10,20,0" Padding="15">
+            <StackPanel Orientation="Horizontal" HorizontalAlignment="Center">
+                <TextBlock Text="ФИЛЬМОТЕКА" 
+                           FontSize="32" FontWeight="Bold" Foreground="#F6DA9D" 
+                           TextAlignment="Center"/>
+            </StackPanel>
+        </Border>
+
+        <!-- Вкладки -->
+        <TabControl Name="mainTabControl" Margin="20,60,20,20" 
+                    Background="Transparent" BorderBrush="#C0301E" BorderThickness="2">
+            <!-- Вкладка Фильмы -->
+            <TabItem Header="🎬 Фильмы">
+                <StackPanel Margin="10">
+                    <TextBlock Text="Управление фильмами" FontSize="20" Foreground="#F6DA9D" Margin="0,0,0,10"/>
+
+                    <!-- Панель поиска -->
+                    <StackPanel Orientation="Horizontal" Margin="0,0,0,10">
+                        <TextBox Name="txtSearchMovie" 
+                                 Background="White" Foreground="Black" Width="300" Margin="0,0,10,0"/>
+                        <Button Content="🗑️" Click="btnClearMovieSearch_Click" 
+                                Background="#F6DA9D" Foreground="Black" 
+                                BorderBrush="#C0301E" BorderThickness="1" 
+                                Padding="10,5" Margin="0,0,10,0"
+                                ToolTip="Очистить поле поиска"/>
+                        <Button Content="🔍 Найти" Click="btnSearchMovie_Click" 
+                                Background="#F6DA9D" Foreground="Black" 
+                                BorderBrush="#C0301E" BorderThickness="1" 
+                                Padding="10,5" Margin="0,0,10,0"/>
+                        <Button Content="➕ Добавить" Click="btnAddMovie_Click" 
+                                Background="#F6DA9D" Foreground="Black" 
+                                BorderBrush="#C0301E" BorderThickness="1" 
+                                Padding="10,5" Margin="0,0,10,0"/>
+                        <Button Content="🏆 Лучшие" Click="btnTopMovies_Click" 
+                                Background="#F6DA9D" Foreground="Black" 
+                                BorderBrush="#C0301E" BorderThickness="1" 
+                                Padding="10,5" Margin="0,0,10,0"/>
+                        <Button Content="🎭 По актерам" Click="btnSearchByActors_Click" 
+                                Background="#F6DA9D" Foreground="Black" 
+                                BorderBrush="#C0301E" BorderThickness="1" 
+                                Padding="10,5" Margin="0,0,10,0"
+                                ToolTip="Найти по актерам"/>
+                        <Button Content="❌ Удалить" Click="btnDeleteMovie_Click" 
+                                Background="#F6DA9D" Foreground="Black" 
+                                BorderBrush="#C0301E" BorderThickness="1" 
+                                Padding="10,5"/>
+                    </StackPanel>
+
+                    <!-- Список фильмов -->
+                    <ScrollViewer VerticalScrollBarVisibility="Auto" Height="400">
+                        <DataGrid Name="dgMovies" AutoGenerateColumns="False" 
+                              Background="White" Foreground="Black"
+                              IsReadOnly="True" SelectionMode="Single"
+                              CanUserAddRows="False" CanUserDeleteRows="False"
+                              Margin="10,10,10,0">
+                            <DataGrid.Columns>
+                                <DataGridTextColumn Header="ID" Binding="{Binding MovieId}" Width="50"/>
+                                <DataGridTextColumn Header="Название" Binding="{Binding Title}" Width="200"/>
+                                <DataGridTextColumn Header="Год" Binding="{Binding ReleaseYear}" Width="80"/>
+                                <DataGridTextColumn Header="Длительность" Binding="{Binding DurationMinutes}" Width="100"/>
+                                <DataGridTextColumn Header="Рейтинг" Binding="{Binding Rating}" Width="80"/>
+                                <DataGridTextColumn Header="Имя реж." Binding="{Binding Director.FirstName}" Width="100"/>
+                                <DataGridTextColumn Header="Фамилия реж." Binding="{Binding Director.LastName}" Width="100"/>
+
+                            </DataGrid.Columns>
+                        </DataGrid>
+                    </ScrollViewer>
+                </StackPanel>
+            </TabItem>
+
+            <!-- Вкладка Жанры -->
+            <TabItem Header="🎭 Жанры">
+                <StackPanel Margin="10">
+                    <TextBlock Text="Управление жанрами" FontSize="20" Foreground="#F6DA9D" Margin="0,0,0,10" />
+
+                    <StackPanel Orientation="Horizontal" Margin="0,0,0,10">
+                        <TextBox Name="txtSearchGenre" 
+                                 Background="White" Foreground="Black" Width="300" Margin="0,0,10,0"/>
+                        <Button Content="🗑️ Очистить" Click="btnClearGenreSearch_Click" 
+                                Background="#F6DA9D" Foreground="Black" 
+                                BorderBrush="#C0301E" BorderThickness="1" 
+                                Padding="10,5" Margin="0,0,10,0"
+                                ToolTip="Очистить поле поиска"/>
+                        <Button Content="🔍 Найти" Click="btnSearchGenre_Click" 
+                                Background="#F6DA9D" Foreground="Black" 
+                                BorderBrush="#C0301E" BorderThickness="1" 
+                                Padding="10,5" Margin="0,0,10,0"/>
+                        <Button Content="➕ Добавить" Click="btnAddGenre_Click" 
+                                Background="#F6DA9D" Foreground="Black" 
+                                BorderBrush="#C0301E" BorderThickness="1" 
+                                Padding="10,5" Margin="0,0,10,0"/>
+                        <Button Content="❌ Удалить" Click="btnDeleteGenre_Click" 
+                                Background="#F6DA9D" Foreground="Black" 
+                                BorderBrush="#C0301E" BorderThickness="1" 
+                                Padding="10,5"/>
+                    </StackPanel>
+                    <ScrollViewer VerticalScrollBarVisibility="Auto" Height="400">
+                        <DataGrid Name="dgGenres" AutoGenerateColumns="False" 
+                              Background="White" Foreground="Black"
+                              IsReadOnly="True" SelectionMode="Single"
+                              CanUserAddRows="False" CanUserDeleteRows="False"
+                              Margin="0,10,0,0">
+                            <DataGrid.Columns>
+                                <DataGridTextColumn Header="ID" Binding="{Binding GenreId}" Width="50"/>
+                                <DataGridTextColumn Header="Название" Binding="{Binding Name}" Width="200"/>
+                                <DataGridTextColumn Header="Описание" Binding="{Binding Description}" Width="300"/>
+                            </DataGrid.Columns>
+                        </DataGrid>
+                    </ScrollViewer>
+                </StackPanel>
+            </TabItem>
+
+            <!-- Вкладка Режиссёры -->
+            <TabItem Header="🎥 Режиссёры">
+                <StackPanel Margin="10">
+                    <TextBlock Text="Управление режиссёрами" FontSize="20" Foreground="#F6DA9D" Margin="0,0,0,10"/>
+
+                    <StackPanel Orientation="Horizontal" Margin="0,0,0,10">
+                        <TextBox Name="txtSearchDirector" 
+                                 Background="White" Foreground="Black" Width="300" Margin="0,0,10,0"/>
+                        <Button Content="🗑️ Очистить" Click="btnClearGenreSearch_Click" 
+                                Background="#F6DA9D" Foreground="Black" 
+                                BorderBrush="#C0301E" BorderThickness="1" 
+                                Padding="10,5" Margin="0,0,10,0"
+                                ToolTip="Очистить поле поиска"/>
+                        <Button Content="🔍 Найти" Click="btnSearchDirector_Click" 
+                                Background="#F6DA9D" Foreground="Black" 
+                                BorderBrush="#C0301E" BorderThickness="1" 
+                                Padding="10,5" Margin="0,0,10,0"/>
+                        <Button Content="➕ Добавить" Click="btnAddDirector_Click" 
+                                Background="#F6DA9D" Foreground="Black" 
+                                BorderBrush="#C0301E" BorderThickness="1" 
+                                Padding="10,5" Margin="0,0,10,0"/>
+                        <Button Content="❌ Удалить" Click="btnDeleteDirector_Click" 
+                                Background="#F6DA9D" Foreground="Black" 
+                                BorderBrush="#C0301E" BorderThickness="1" 
+                                Padding="10,5"/>
+                    </StackPanel>
+                    <ScrollViewer VerticalScrollBarVisibility="Auto" Height="400">
+                        <DataGrid Name="dgDirectors" AutoGenerateColumns="False" 
+                              Background="White" Foreground="Black"
+                              IsReadOnly="True" SelectionMode="Single"
+                              CanUserAddRows="False" CanUserDeleteRows="False"
+                              Margin="10,10,10,10">
+                            <DataGrid.Columns>
+                                <DataGridTextColumn Header="ID" Binding="{Binding DirectorId}" Width="50"/>
+                                <DataGridTextColumn Header="Имя" Binding="{Binding FirstName}" Width="150"/>
+                                <DataGridTextColumn Header="Фамилия" Binding="{Binding LastName}" Width="150"/>
+                                <DataGridTextColumn Header="Дата рождения" Binding="{Binding BirthDate}" Width="120"/>
+                                <DataGridTextColumn Header="Страна" Binding="{Binding Country}" Width="150"/>
+                            </DataGrid.Columns>
+                        </DataGrid>
+                    </ScrollViewer>
+                </StackPanel>
+            </TabItem>
+
+            <!-- Вкладка Актёры -->
+            <TabItem Header="🌟 Актёры">
+                <StackPanel Margin="10">
+                    <TextBlock Text="Управление актёрами" FontSize="20" Foreground="#F6DA9D" Margin="0,0,0,10"/>
+
+                    <StackPanel Orientation="Horizontal" Margin="0,0,0,10">
+                        <TextBox Name="txtSearchActor"  
+                                 Background="White" Foreground="Black" Width="300" Margin="0,0,10,0"/>
+                        <Button Content="🗑️ Очистить" Click="btnClearGenreSearch_Click" 
+                                Background="#F6DA9D" Foreground="Black" 
+                                BorderBrush="#C0301E" BorderThickness="1" 
+                                Padding="10,5" Margin="0,0,10,0"
+                                ToolTip="Очистить поле поиска"/>
+                        <Button Content="🔍 Найти" Click="btnSearchActor_Click" 
+                                Background="#F6DA9D" Foreground="Black" 
+                                BorderBrush="#C0301E" BorderThickness="1" 
+                                Padding="10,5" Margin="0,0,10,0"/>
+                        <Button Content="➕ Добавить" Click="btnAddActor_Click" 
+                                Background="#F6DA9D" Foreground="Black" 
+                                BorderBrush="#C0301E" BorderThickness="1" 
+                                Padding="10,5" Margin="0,0,10,0"/>
+                        <Button Content="❌ Удалить" Click="btnDeleteActor_Click" 
+                                Background="#F6DA9D" Foreground="Black" 
+                                BorderBrush="#C0301E" BorderThickness="1" 
+                                Padding="10,5"/>
+                    </StackPanel>
+                    <ScrollViewer VerticalScrollBarVisibility="Auto" Height="400">
+                        <DataGrid Name="dgActors" AutoGenerateColumns="False" 
+                              Background="White" Foreground="Black"
+                              IsReadOnly="True" SelectionMode="Single"
+                              CanUserAddRows="False" CanUserDeleteRows="False"
+                              Margin="10,10,10,10">
+                            <DataGrid.Columns>
+                                <DataGridTextColumn Header="ID" Binding="{Binding ActorId}" Width="50"/>
+                                <DataGridTextColumn Header="Имя" Binding="{Binding FirstName}" Width="150"/>
+                                <DataGridTextColumn Header="Фамилия" Binding="{Binding LastName}" Width="150"/>
+                                <DataGridTextColumn Header="Дата рождения" Binding="{Binding BirthDate}" Width="120"/>
+                                <DataGridTextColumn Header="Страна" Binding="{Binding Country}" Width="150"/>
+                            </DataGrid.Columns>
+                        </DataGrid>
+                    </ScrollViewer>
+                </StackPanel>
+            </TabItem>
+        </TabControl>
+
+        <!-- Кнопка выхода -->
+        <Button Name="btnExit" Content="Выход" Click="btnExit_Click"
+                HorizontalAlignment="Right" VerticalAlignment="Bottom"
+                Margin="0,0,60,36"
+                Background="#F6DA9D" Foreground="Black"
+                BorderBrush="#C0301E" BorderThickness="1"
+                Padding="10,5" Width="120" Height="38"/>
+    </Grid>
+</Window>

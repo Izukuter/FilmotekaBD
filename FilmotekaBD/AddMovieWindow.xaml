@@ -1,0 +1,108 @@
+﻿<Window x:Class="FilmotekaBD.AddMovieWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:FilmotekaBD"
+        mc:Ignorable="d"
+       Title="Добавление фильма" Height="600" Width="500"
+        Background="#000000" WindowStartupLocation="CenterScreen"
+        ResizeMode="NoResize">
+    <Grid>
+        <Border Background="#C0301E" CornerRadius="10" Margin="30" Padding="20">
+            <ScrollViewer VerticalScrollBarVisibility="Auto">
+                <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center">
+                    <TextBlock Text="ДОБАВЛЕНИЕ ФИЛЬМА" 
+                               FontSize="24" FontWeight="Bold" Foreground="#F6DA9D" 
+                               TextAlignment="Center" Margin="0,0,0,20"/>
+
+                    <!-- Название фильма -->
+                    <TextBlock Text="Название фильма:" 
+                               FontSize="14" Foreground="White" 
+                               Margin="0,10,0,5"/>
+                    <TextBox Name="txtTitle" 
+                             Background="White" Foreground="Black" 
+                             Width="350" Height="25" 
+                             Margin="0,0,0,10"/>
+
+                    <!-- Год выпуска -->
+                    <TextBlock Text="Год выпуска:" 
+                               FontSize="14" Foreground="White" 
+                               Margin="0,10,0,5"/>
+                    <TextBox Name="txtReleaseYear" 
+                             Background="White" Foreground="Black" 
+                             Width="350" Height="25" 
+                             Margin="0,0,0,10"/>
+
+                    <!-- Длительность -->
+                    <TextBlock Text="Длительность (минуты):" 
+                               FontSize="14" Foreground="White" 
+                               Margin="0,10,0,5"/>
+                    <TextBox Name="txtDuration" 
+                             Background="White" Foreground="Black" 
+                             Width="350" Height="25" 
+                             Margin="0,0,0,10"/>
+
+                    <!-- Рейтинг -->
+                    <TextBlock Text="Рейтинг (0.0 - 10.0):" 
+                               FontSize="14" Foreground="White" 
+                               Margin="0,10,0,5"/>
+                    <TextBox Name="txtRating" 
+                             Background="White" Foreground="Black" 
+                             Width="350" Height="25" 
+                             Margin="0,0,0,10"/>
+
+                    <!-- Режиссер -->
+                    <TextBlock Text="Режиссер:" 
+                               FontSize="14" Foreground="White" 
+                               Margin="0,10,0,5"/>
+                    <ComboBox Name="cmbDirector" 
+                              Background="White" Foreground="Black" 
+                              Width="350" Height="25" 
+                              Margin="0,0,0,10"
+                              DisplayMemberPath="FullName"/>
+
+                    <!-- Описание -->
+                    <TextBlock Text="Описание:" 
+                               FontSize="14" Foreground="White" 
+                               Margin="0,10,0,5"/>
+                    <TextBox Name="txtDescription" 
+                             Background="White" Foreground="Black" 
+                             Width="350" Height="80" 
+                             Margin="0,0,0,10"
+                             TextWrapping="Wrap" 
+                             AcceptsReturn="True"
+                             VerticalScrollBarVisibility="Auto"/>
+
+                    <!-- Жанры -->
+                    <TextBlock Text="Жанры:" 
+                               FontSize="14" Foreground="White" 
+                               Margin="0,10,0,5"/>
+                    <ListBox Name="lstGenres" 
+                             Background="White" Foreground="Black" 
+                             Width="350" Height="100" 
+                             Margin="0,0,0,20"
+                             SelectionMode="Multiple"
+                             DisplayMemberPath="Name"/>
+
+                    <!-- Кнопки -->
+                    <StackPanel Orientation="Horizontal" 
+                                HorizontalAlignment="Center" 
+                                Margin="0,20,0,10">
+                        <Button Content="💾 Сохранить" 
+                                Click="btnSave_Click" 
+                                Width="120" Height="35" 
+                                Margin="0,0,10,0"
+                                Background="#F6DA9D" Foreground="Black"
+                                BorderBrush="#C0301E" BorderThickness="1"/>
+                        <Button Content="❌ Отмена" 
+                                Click="btnCancel_Click" 
+                                Width="120" Height="35"
+                                Background="#F6DA9D" Foreground="Black"
+                                BorderBrush="#C0301E" BorderThickness="1"/>
+                    </StackPanel>
+                </StackPanel>
+            </ScrollViewer>
+        </Border>
+    </Grid>
+</Window>
